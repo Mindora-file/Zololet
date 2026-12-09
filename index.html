@@ -5174,34 +5174,34 @@ const PETD={
  phoenix:()=>({s:1,b:[pB(0,0,0,.58,.72,.85,'#ffcf3a'),pB(0,-.15,.35,.42,.5,.4,'#fff3a8'),pB(0,.8,.55,.42,.42,.42,'#ffb02c'),pK(0,.72,1.0,.12,.38,'#e8332b',PH+.3),...pE(.2,.92,.82,.1,'#5a1c0e','#fff3a8'),
    ...[0,1,2,3,4].map(i=>pK(-.24+i*.12,1.3,.4,.07,.6-Math.abs(i-2)*.08,i%2?'#e8332b':'#ffd23c',-.35+(i-2)*.05,0,(i-2)*-.2)),...[0,1,2,3,4,5,6].map(i=>pK(-.6+i*.2,-.35-Math.abs(i-3)*.05,-1.1,.16,1.8-Math.abs(i-3)*.15,i%2?'#ff5a1c':'#ffd23c',-1.95+Math.abs(i-3)*.08,0,(i-3)*.12)),
    ...[1,-1].flatMap(d=>[-1,0,1].map(i=>pK(d*.2+i*.06,-.75,.25,.025,.18,'#8a5a20',PH)))],w:wingG('#ff8a1c','#ffd23c',5)}),
- leo:()=>{let sd=7;const rn=()=>(sd=(sd*16807)%2147483647)/2147483647,L=[],V=new T.Vector3(),Q=new T.Quaternion(),UP=new T.Vector3(0,1,0),
-  K='#121518',K2='#1d2329',B='#3b5568',B2='#2a3a48',T1='#b5793e',T2='#d6a061',T3='#8a5a2c',S1='#7b8590',S2='#9aa3ad';
-  // пряди шерсти на поверхности эллипсоида: цвет зависит от места
-  const shag=(cx,cy,cz,rx,ry,rz,n,len,col,w=.045,fil=()=>1)=>{for(let i=0;i<n;i++){const u=rn()*2-1,a=rn()*PI*2,r=Math.sqrt(1-u*u),nx=r*Math.cos(a),ny=u,nz=r*Math.sin(a);if(!fil(nx,ny,nz))continue;
-    V.set(nx/rx,ny/ry,nz/rz).normalize();const tg=new T.Vector3(0,-1,0).addScaledVector(V,V.y).normalize(),dn=tg.lengthSq()>.01?tg.multiplyScalar(.82).addScaledVector(V,.45).normalize():V.clone(),l=len*(.6+rn()*.7),g=new T.ConeGeometry(w*(.8+rn()*.6),l,5);g.translate(0,l/2,0);Q.setFromUnitVectors(UP,dn);
-    const m=new T.Matrix4().compose(new T.Vector3(cx+nx*rx*.9,cy+ny*ry*.9,cz+nz*rz*.9),Q,new T.Vector3(1,1,1));L.push([g,col(nx,ny,nz),m])}};
-  const pick=(...c)=>c[Math.floor(rn()*c.length)];
-  // туловище: сидит, тёмная спина, серебристо-рыжая грудь
-  L.push(pB(0,-.12,-.05,.55,.58,.5,K),pB(0,-.2,.25,.42,.45,.32,K2));
-  shag(0,-.12,-.05,.55,.58,.5,700,.36,(x,y,z)=>z>.35&&y<.6?pick(S1,S2,T3,K2,S1):y>.4?pick(B,B2,K):pick(K,K2,B2,K),.035);
-  // задние лапы-бёдра и передние пушистые лапы
-  for(const d of [1,-1]){L.push(pB(d*.38,-.55,-.08,.3,.24,.36,K));shag(d*.38,-.55,-.08,.3,.24,.36,90,.2,()=>pick(K,K2,B2));
-    L.push(pB(d*.22,-.68,.42,.2,.15,.28,K),pB(d*.22,-.42,.32,.15,.3,.15,K2));shag(d*.22,-.68,.42,.2,.15,.28,90,.15,()=>pick(K,K2,T3,K));shag(d*.22,-.42,.32,.15,.3,.15,70,.18,()=>pick(K2,S1,K))}
-  // голова: большая и лохматая, макушка с синеватым отливом, рыжие щёки
-  L.push(pB(0,.62,.22,.6,.52,.55,K));
-  shag(0,.62,.22,.6,.52,.55,1150,.32,(x,y,z)=>{if(z>.45&&y<.35&&y>-.55&&Math.abs(x)>.18)return pick(T1,T2,T3,T1);if(z>.55&&y<-.3)return pick(S1,T3,K2);if(y>.35)return pick(B,B2,K,B);return pick(K,K2,B2,'#0e1013','#26303a')},.05,(x,y,z)=>!(z>.6&&Math.abs(x)<.42&&y>-.25&&y<.45));
-  // мордочка, нос, глаза в шерсти
-  L.push(pB(0,.48,.7,.24,.2,.2,T3),pB(0,.56,.86,.13,.1,.1,'#0c0c0e'),pB(0,.53,.89,.03,.025,.02,'#5a5f66'));
-  shag(0,.47,.7,.24,.2,.2,140,.15,(x,y,z)=>y<-.2?pick(S1,K2,T3):pick(T1,T2,T3),.035,(x,y,z)=>z>-.2);
-  for(const d of [1,-1])L.push(pB(d*.2,.74,.7,.095,.09,.06,'#0a0a0c'),pB(d*.18,.77,.755,.028,.028,.02,'#ffffff'));
-  shag(0,.92,.5,.36,.12,.2,130,.26,()=>pick(B,K,B2,K),.06,(x,y,z)=>y>0);
-  for(const d of [1,-1])for(let i=-1;i<=1;i++)L.push(pB(d*.22+i*.07,-.76,.66,.055,.05,.06,'#0e1013'));L.push(pB(0,.4,.86,.06,.02,.05,'#e87a8a'));
-  // ушки: тёмные снаружи, рыжие кончики и бахрома
-  for(const d of [1,-1]){const e=M(d*.44,1.12,.14,-.1,0,-d*.5);L.push([new T.ConeGeometry(.26,.62,10),K,e],[new T.ConeGeometry(.17,.46,10),T1,e.clone().multiply(M(0,.02,.08))]);
-    for(let i=0;i<60;i++){const t=rn(),g=new T.ConeGeometry(.022,.18+rn()*.14,4);g.translate(0,.09,0);L.push([g,t>.55?pick(T1,T2):pick(K,K2),e.clone().multiply(M((rn()-.5)*.3*(1-t),-.2+t*.45,(rn()-.3)*.12,0,0,(rn()-.5)*2.4))])}}
-  // хвостик
-  L.push(pB(0,-.2,-.55,.14,.14,.18,K));shag(0,-.2,-.55,.14,.14,.18,24,.2,()=>pick(K,B2));
-  return {s:1.05,b:L}}};
+ leo:()=>{let sd=11;const rn=()=>(sd=(sd*16807)%2147483647)/2147483647,L=[],UP=new T.Vector3(0,1,0),
+  TA='#d8a978',TB='#c69060',TL='#e8c39a',TD='#a8744a',G1='#6e7a88',G2='#5a6573',G3='#8592a2',pick=(...c)=>c[Math.floor(rn()*c.length)];
+  // прядь шерсти: вытянутая капсула из двух звеньев с изгибом, как у глиняной фигурки
+  const str=(x,y,z,dx,dy,dz,len,rad,col,bend=.25)=>{const d=new T.Vector3(dx,dy,dz).normalize(),q=new T.Quaternion().setFromUnitVectors(UP,d),h=len/2;
+    let g=new T.CapsuleGeometry(rad,h,3,7);L.push([g,col,new T.Matrix4().compose(new T.Vector3(x+d.x*h/2,y+d.y*h/2,z+d.z*h/2),q,new T.Vector3(1,1,1))]);
+    const d2=d.clone().add(new T.Vector3((rn()-.5)*bend,-bend,(rn()-.5)*bend)).normalize(),q2=new T.Quaternion().setFromUnitVectors(UP,d2),p=new T.Vector3(x+d.x*h,y+d.y*h,z+d.z*h);
+    g=new T.CapsuleGeometry(rad*.8,h,3,7);L.push([g,col,new T.Matrix4().compose(p.addScaledVector(d2,h/2),q2,new T.Vector3(1,1,1))])};
+  // пряди по поверхности эллипсоида, свисают вниз
+  const coat=(cx,cy,cz,rx,ry,rz,n,len,rad,col,fil=()=>1,dn=1)=>{for(let i=0;i<n;i++){const u=rn()*2-1,a=rn()*PI*2,r=Math.sqrt(1-u*u),nx=r*Math.cos(a),ny=u,nz=r*Math.sin(a);if(!fil(nx,ny,nz))continue;
+    const N=new T.Vector3(nx/rx,ny/ry,nz/rz).normalize(),dir=N.clone().multiplyScalar(.45).add(new T.Vector3(0,-dn,0));str(cx+nx*rx*.9,cy+ny*ry*.9,cz+nz*rz*.9,dir.x,dir.y,dir.z,len*(.75+rn()*.5),rad*(.8+rn()*.4),col(nx,ny,nz))}};
+  // туловище: серо-голубая спина, длинная шерсть до лап
+  L.push(pB(0,0,0,.42,.38,.75,G2),pB(0,-.05,.55,.36,.36,.32,TA));
+  coat(0,0,0,.42,.38,.75,260,.48,.034,(x,y,z)=>z>.55?pick(TA,TB,TL):y>.2?pick(G1,G3,G1):pick(G2,G1,G3),(x,y,z)=>y>-.35);
+  for(let i=0;i<18;i++)str((rn()-.5)*.3,.36,-.6+i*.07,(rn()<.5?-1:1)*.8,.15,0,.4,.034,pick(G1,G3,G2),.5);
+  // лапы: светло-рыжие, в «штанишках» из прядей
+  for(const [x,z] of [[.24,.45],[-.24,.45],[.24,-.48],[-.24,-.48]]){L.push(pC(x,-.52,z,.1,.12,.62,TA),pB(x,-.84,z+.06,.15,.08,.2,TL));
+    for(let i=0;i<16;i++){const a=i/16*PI*2;str(x+Math.cos(a)*.11,-.3-rn()*.25,z+Math.sin(a)*.11,Math.cos(a)*.25,-1,Math.sin(a)*.25,.3,.026,pick(TA,TB,TL),.15)}}
+  // голова: рыжая, длинная борода и брови
+  L.push(pB(0,.62,.82,.34,.32,.34,TA),pB(0,.5,1.1,.2,.17,.22,TL),pB(0,.56,1.3,.075,.06,.06,'#141214'),pB(0,.43,1.24,.07,.025,.04,'#3a2a24'));
+  for(const d of [1,-1])L.push(pB(d*.15,.69,1.1,.065,.07,.05,'#141214'),pB(d*.13,.715,1.14,.02,.02,.015,'#ffffff'));
+  coat(0,.62,.82,.34,.32,.34,110,.22,.03,(x,y,z)=>y>.5?pick(G1,TB,TA):pick(TA,TB,TL),(x,y,z)=>!(z>.5&&y>-.35&&y<.55&&Math.abs(x)<.55));
+  for(let i=0;i<34;i++){const x=(rn()-.5)*.34,a=rn();str(x,.47-a*.08,1.16+rn()*.05,x*.6,-1,.22,.26+rn()*.12,.026,pick(TL,TA,TB),.12)}
+  for(const d of [1,-1])for(let i=0;i<6;i++)str(d*(.06+i*.035),.79,1.06,d*.7,.25,.5,.18,.025,pick(TB,TA),.2);
+  // уши: стоячие, рыжие с тёмной серединой и бахромой
+  for(const d of [1,-1]){const e=M(d*.21,1.06,.72,-.1,0,-d*.28);L.push([new T.ConeGeometry(.15,.42,14),TA,e],[new T.ConeGeometry(.09,.3,12),TD,e.clone().multiply(M(0,-.02,.06))]);for(let i=0;i<5;i++)str(d*(.24+i*.012),.9+i*.035,.7,d*.9,-.3,0,.12,.018,pick(TA,TL),.3)}
+  // хвостик торчком
+  L.push(pC(0,.42,-.78,.06,.08,.4,TB,-.45));for(let i=0;i<10;i++)str((rn()-.5)*.08,.5+rn()*.2,-.85,(rn()-.5)*.6,.3,-1,.22,.03,pick(G1,G3,TB),.3);
+  return {s:1,b:L}}};
 function dragon(a,b,c,d){return {s:1,b:[pB(0,0,0,.72,.62,1.05,a),...[0,1,2,3,4].map(i=>pB(0,-.42,.55-i*.28,.42-i*.03,.12,.16,b)),[cyl(.24,.36,1,14),a,M(0,.6,.85,.7)],pB(0,1.05,1.25,.46,.4,.6,a),pB(0,.9,1.75,.3,.22,.3,a),pB(0,.8,1.72,.26,.08,.28,b),
   ...[-1,1].flatMap(k=>[pB(k*.12,1.0,2.03,.045,.045,.045,d),...[0,1,2].map(i=>pK(k*(.1+i*.07),.84,1.95-i*.08,.025,.09,'#ffffff',PI))]),
   ...[1,-1].flatMap(k=>[pK(k*.22,1.48,1.02,.08,.6,c,-.7,0,k*-.15),pK(k*.22,1.62,.82,.05,.3,c,-1.6,0,k*-.15)]),
@@ -5215,9 +5215,9 @@ const petG=new T.Group();petG.position.set(-4.1,1.4,1.6);plane.add(petG);let pet
 const poo3=(()=>{const g=merge([[new T.TorusGeometry(.34,.17,12,24),'#7a4a24',M(0,0,0,PH)],[new T.TorusGeometry(.25,.14,12,22),'#8a5530',M(0,.2,0,PH)],[new T.TorusGeometry(.15,.11,10,18),'#7a4a24',M(0,.37,0,PH)],[new T.ConeGeometry(.12,.25,12),'#8a5530',M(0,.55,0,0,0,.25)],[ball(.3,14,10),'#6b3e1c',M(0,0,0,0,0,0,1,.5,1)],
   ...[1,-1].flatMap(d=>[[ball(.08,12,8),'#ffffff',M(d*.1,.24,.24)],[ball(.04,8,6),'#1a1420',M(d*.1,.24,.31)]]),[new T.TorusGeometry(.07,.02,6,12,PI),'#3a1c0c',M(0,.12,.3,0,0,PI)]]);return g})(),poos=new T.Group();
 for(let i=0;i<8;i++){const m=new T.Mesh(poo3,petM);m.a=i/8*PI*2;m.p=i*.7;poos.add(m)}
-let seat=null;const leoSeat=()=>{seat=null;const m=shell&&shell.p&&shell.p.R;if(!m)return;m.geometry.computeBoundingBox();const b=m.geometry.boundingBox,x=m.position.x+b.max.x*.55+b.min.x*.45,z=m.position.z+(b.min.z+b.max.z)/2;seat={x,y:m.position.y+b.max.y+.62,z}};
+let seat=null;const leoSeat=()=>{seat=null;const m=shell&&shell.p&&shell.p.R;if(!m)return;m.geometry.computeBoundingBox();const b=m.geometry.boundingBox,x=m.position.x+b.max.x*.55+b.min.x*.45,z=m.position.z+(b.min.z+b.max.z)/2;seat={x,y:m.position.y+b.max.y,z}};
 const petSet=k=>{if(k===petK)return;petK=k;while(petG.children.length)petG.remove(petG.children[0]);{const g=petMesh(k);if(g){g.rotation.y=k==='leo'?0:2.5;g.scale.setScalar(k==='leo'?.6:.78);petG.add(g);petG.wn=g.wn||null;if(k==='leo')petG.add(poos)}else petG.wn=null}petG.visible=k!=='none'};
-const petStep=dt=>{if(!petG.visible)return;petT+=dt;const hg=!$('hang').hidden;if(petK==='leo'&&seat){petG.rotation.set(0,hg||mode==='demo'?PI:0,0);petG.position.set(seat.x,seat.y,seat.z);const c=petG.children[0];if(c)c.scale.set(.74,.74*(1+Math.sin(petT*3)*.02),.74);poos.children.forEach(m=>{const a=m.a+petT*.9;m.position.set(Math.cos(a)*1.1,.35+Math.sin(petT*2.2+m.p)*.22,Math.sin(a)*1.1);m.rotation.y=-a+PH;m.scale.setScalar(.42+Math.sin(petT*4+m.p)*.04)});return}petG.rotation.y=hg?1.05:0;petG.position.x=hg?1.7:-4.1;petG.position.y=(hg?3.6:1.4)+Math.sin(petT*2.6)*.3;petG.position.z=(hg?-1.2:1.6)+Math.sin(petT*1.3)*.4;petG.rotation.z=Math.sin(petT*2.6+1)*.08;if(petG.wn)petG.wn.forEach((w,i)=>w.rotation.z=(i?-1:1)*(Math.sin(petT*9)*.55+.1))};
+const petStep=dt=>{if(!petG.visible)return;petT+=dt;const hg=!$('hang').hidden;if(petK==='leo'&&seat){petG.rotation.set(0,hg||mode==='demo'?PI*.8:-.25,0);const c=petG.children[0],ks=.78;if(c){if(c.bot===undefined){const m=c.children[0];m.geometry.computeBoundingBox();c.bot=-m.geometry.boundingBox.min.y*m.scale.y}c.scale.set(ks,ks*(1+Math.sin(petT*3)*.015),ks)}petG.position.set(seat.x,seat.y+(c?c.bot*ks:0)-.02,seat.z);poos.children.forEach(m=>{const a=m.a+petT*.9;m.position.set(Math.cos(a)*1.1,.35+Math.sin(petT*2.2+m.p)*.22,Math.sin(a)*1.1);m.rotation.y=-a+PH;m.scale.setScalar(.42+Math.sin(petT*4+m.p)*.04)});return}petG.rotation.y=hg?1.05:0;petG.position.x=hg?1.7:-4.1;petG.position.y=(hg?3.6:1.4)+Math.sin(petT*2.6)*.3;petG.position.z=(hg?-1.2:1.6)+Math.sin(petT*1.3)*.4;petG.rotation.z=Math.sin(petT*2.6+1)*.08;if(petG.wn)petG.wn.forEach((w,i)=>w.rotation.z=(i?-1:1)*(Math.sin(petT*9)*.55+.1))};
 const petMag=()=>{const i=SHOP.m.find(q=>q[0]===sv.m);return i?PMAG[i[2]]||0:0};
 const wear=(v=sv)=>{petSet(v.m||'none');setTimeout(leoSeat);const f=PIL[v.p];face.geometry=f.g;spl.position.y=f[3];faceI.src=f.src;build(v);halo.visible=v.c==='hole';fire.visible=v.p==='king';crowns.visible=v.p==='win1';chute.visible=false;scarf.forEach(m=>m.visible=true);prop.visible=disc.visible=true};wear();
 const pics={},shoot=t=>{const L=SHOP[t].filter(i=>!pics[t+i[0]]);if(t==='m'){pics.mnone='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 130 100"><g fill="#fff3df" opacity=".55"><ellipse cx="65" cy="62" rx="16" ry="13"/><circle cx="46" cy="42" r="7"/><circle cx="58" cy="34" r="7"/><circle cx="72" cy="34" r="7"/><circle cx="84" cy="42" r="7"/></g></svg>')}
