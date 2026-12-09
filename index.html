@@ -5183,21 +5183,22 @@ const PETD={
   const pick=(...c)=>c[Math.floor(rn()*c.length)];
   // туловище: сидит, тёмная спина, серебристо-рыжая грудь
   L.push(pB(0,-.12,-.05,.55,.58,.5,K),pB(0,-.2,.25,.42,.45,.32,K2));
-  shag(0,-.12,-.05,.55,.58,.5,300,.36,(x,y,z)=>z>.35&&y<.6?pick(S1,S2,T3,K2,S1):y>.4?pick(B,B2,K):pick(K,K2,B2,K));
+  shag(0,-.12,-.05,.55,.58,.5,700,.36,(x,y,z)=>z>.35&&y<.6?pick(S1,S2,T3,K2,S1):y>.4?pick(B,B2,K):pick(K,K2,B2,K),.035);
   // задние лапы-бёдра и передние пушистые лапы
-  for(const d of [1,-1]){L.push(pB(d*.38,-.55,-.08,.3,.24,.36,K));shag(d*.38,-.55,-.08,.3,.24,.36,40,.2,()=>pick(K,K2,B2));
-    L.push(pB(d*.22,-.68,.42,.2,.15,.28,K),pB(d*.22,-.42,.32,.15,.3,.15,K2));shag(d*.22,-.68,.42,.2,.15,.28,45,.17,()=>pick(K,K2,T3,K));shag(d*.22,-.42,.32,.15,.3,.15,30,.18,()=>pick(K2,S1,K))}
+  for(const d of [1,-1]){L.push(pB(d*.38,-.55,-.08,.3,.24,.36,K));shag(d*.38,-.55,-.08,.3,.24,.36,90,.2,()=>pick(K,K2,B2));
+    L.push(pB(d*.22,-.68,.42,.2,.15,.28,K),pB(d*.22,-.42,.32,.15,.3,.15,K2));shag(d*.22,-.68,.42,.2,.15,.28,90,.15,()=>pick(K,K2,T3,K));shag(d*.22,-.42,.32,.15,.3,.15,70,.18,()=>pick(K2,S1,K))}
   // голова: большая и лохматая, макушка с синеватым отливом, рыжие щёки
   L.push(pB(0,.62,.22,.6,.52,.55,K));
-  shag(0,.62,.22,.6,.52,.55,520,.32,(x,y,z)=>{if(z>.45&&y<.35&&y>-.55&&Math.abs(x)>.18)return pick(T1,T2,T3,T1);if(z>.55&&y<-.3)return pick(S1,T3,K2);if(y>.35)return pick(B,B2,K,B);return pick(K,K2,B2)},.07,(x,y,z)=>!(z>.6&&Math.abs(x)<.42&&y>-.25&&y<.45));
+  shag(0,.62,.22,.6,.52,.55,1150,.32,(x,y,z)=>{if(z>.45&&y<.35&&y>-.55&&Math.abs(x)>.18)return pick(T1,T2,T3,T1);if(z>.55&&y<-.3)return pick(S1,T3,K2);if(y>.35)return pick(B,B2,K,B);return pick(K,K2,B2,'#0e1013','#26303a')},.05,(x,y,z)=>!(z>.6&&Math.abs(x)<.42&&y>-.25&&y<.45));
   // мордочка, нос, глаза в шерсти
   L.push(pB(0,.48,.7,.24,.2,.2,T3),pB(0,.56,.86,.13,.1,.1,'#0c0c0e'),pB(0,.53,.89,.03,.025,.02,'#5a5f66'));
-  shag(0,.47,.7,.24,.2,.2,60,.15,(x,y,z)=>y<-.2?pick(S1,K2,T3):pick(T1,T2,T3),.035,(x,y,z)=>z>-.2);
+  shag(0,.47,.7,.24,.2,.2,140,.15,(x,y,z)=>y<-.2?pick(S1,K2,T3):pick(T1,T2,T3),.035,(x,y,z)=>z>-.2);
   for(const d of [1,-1])L.push(pB(d*.2,.74,.7,.095,.09,.06,'#0a0a0c'),pB(d*.18,.77,.755,.028,.028,.02,'#ffffff'));
-  shag(0,.92,.5,.36,.12,.2,60,.26,()=>pick(B,K,B2,K),.06,(x,y,z)=>y>0);
+  shag(0,.92,.5,.36,.12,.2,130,.26,()=>pick(B,K,B2,K),.06,(x,y,z)=>y>0);
+  for(const d of [1,-1])for(let i=-1;i<=1;i++)L.push(pB(d*.22+i*.07,-.76,.66,.055,.05,.06,'#0e1013'));L.push(pB(0,.4,.86,.06,.02,.05,'#e87a8a'));
   // ушки: тёмные снаружи, рыжие кончики и бахрома
   for(const d of [1,-1]){const e=M(d*.44,1.12,.14,-.1,0,-d*.5);L.push([new T.ConeGeometry(.26,.62,10),K,e],[new T.ConeGeometry(.17,.46,10),T1,e.clone().multiply(M(0,.02,.08))]);
-    for(let i=0;i<26;i++){const t=rn(),g=new T.ConeGeometry(.03,.18+rn()*.14,4);g.translate(0,.09,0);L.push([g,t>.55?pick(T1,T2):pick(K,K2),e.clone().multiply(M((rn()-.5)*.3*(1-t),-.2+t*.45,(rn()-.3)*.12,0,0,(rn()-.5)*2.4))])}}
+    for(let i=0;i<60;i++){const t=rn(),g=new T.ConeGeometry(.022,.18+rn()*.14,4);g.translate(0,.09,0);L.push([g,t>.55?pick(T1,T2):pick(K,K2),e.clone().multiply(M((rn()-.5)*.3*(1-t),-.2+t*.45,(rn()-.3)*.12,0,0,(rn()-.5)*2.4))])}}
   // хвостик
   L.push(pB(0,-.2,-.55,.14,.14,.18,K));shag(0,-.2,-.55,.14,.14,.18,24,.2,()=>pick(K,B2));
   return {s:1.05,b:L}}};
@@ -5211,10 +5212,14 @@ function dragon(a,b,c,d){return {s:1,b:[pB(0,0,0,.72,.62,1.05,a),...[0,1,2,3,4].
 const petM=new T.MeshStandardMaterial({vertexColors:true,roughness:.55,metalness:.04,envMap:envT,envMapIntensity:.7,side:T.DoubleSide});const PETC={};const petMesh=k=>{if(!PETD[k])return null;if(!PETC[k]){const d=PETD[k]();PETC[k]={b:merge(d.b),w:d.w,glow:d.glow,s:d.s}}const q=PETC[k],g=new T.Group(),m=new T.Mesh(q.b,petM);m.scale.setScalar(q.s||1);m.castShadow=true;g.add(m);if(q.w){for(const s of [1,-1]){const w=new T.Mesh(q.w,petM);w.scale.x=s;w.position.set(s*.35,.35,0);g.add(w);(g.wn=g.wn||[]).push(w)}}return g};
 const leoA=0.7427;
 const petG=new T.Group();petG.position.set(-4.1,1.4,1.6);plane.add(petG);let petK='',petT=0;
-const petSet=k=>{if(k===petK)return;petK=k;while(petG.children.length)petG.remove(petG.children[0]);{const g=petMesh(k);if(g){g.rotation.y=2.5;g.scale.setScalar(.78);petG.add(g);petG.wn=g.wn||null}else petG.wn=null}petG.visible=k!=='none'};
-const petStep=dt=>{if(!petG.visible)return;petT+=dt;const hg=!$('hang').hidden;petG.rotation.y=hg?1.05:0;petG.position.x=hg?1.7:-4.1;petG.position.y=(hg?3.6:1.4)+Math.sin(petT*2.6)*.3;petG.position.z=(hg?-1.2:1.6)+Math.sin(petT*1.3)*.4;petG.rotation.z=Math.sin(petT*2.6+1)*.08;if(petG.wn)petG.wn.forEach((w,i)=>w.rotation.z=(i?-1:1)*(Math.sin(petT*9)*.55+.1))};
+const poo3=(()=>{const g=merge([[new T.TorusGeometry(.34,.17,12,24),'#7a4a24',M(0,0,0,PH)],[new T.TorusGeometry(.25,.14,12,22),'#8a5530',M(0,.2,0,PH)],[new T.TorusGeometry(.15,.11,10,18),'#7a4a24',M(0,.37,0,PH)],[new T.ConeGeometry(.12,.25,12),'#8a5530',M(0,.55,0,0,0,.25)],[ball(.3,14,10),'#6b3e1c',M(0,0,0,0,0,0,1,.5,1)],
+  ...[1,-1].flatMap(d=>[[ball(.08,12,8),'#ffffff',M(d*.1,.24,.24)],[ball(.04,8,6),'#1a1420',M(d*.1,.24,.31)]]),[new T.TorusGeometry(.07,.02,6,12,PI),'#3a1c0c',M(0,.12,.3,0,0,PI)]]);return g})(),poos=new T.Group();
+for(let i=0;i<8;i++){const m=new T.Mesh(poo3,petM);m.a=i/8*PI*2;m.p=i*.7;poos.add(m)}
+let seat=null;const leoSeat=()=>{seat=null;const m=shell&&shell.p&&shell.p.R;if(!m)return;m.geometry.computeBoundingBox();const b=m.geometry.boundingBox,x=m.position.x+b.max.x*.55+b.min.x*.45,z=m.position.z+(b.min.z+b.max.z)/2;seat={x,y:m.position.y+b.max.y+.62,z}};
+const petSet=k=>{if(k===petK)return;petK=k;while(petG.children.length)petG.remove(petG.children[0]);{const g=petMesh(k);if(g){g.rotation.y=k==='leo'?0:2.5;g.scale.setScalar(k==='leo'?.6:.78);petG.add(g);petG.wn=g.wn||null;if(k==='leo')petG.add(poos)}else petG.wn=null}petG.visible=k!=='none'};
+const petStep=dt=>{if(!petG.visible)return;petT+=dt;const hg=!$('hang').hidden;if(petK==='leo'&&seat){petG.rotation.set(0,hg||mode==='demo'?PI:0,0);petG.position.set(seat.x,seat.y,seat.z);const c=petG.children[0];if(c)c.scale.set(.74,.74*(1+Math.sin(petT*3)*.02),.74);poos.children.forEach(m=>{const a=m.a+petT*.9;m.position.set(Math.cos(a)*1.1,.35+Math.sin(petT*2.2+m.p)*.22,Math.sin(a)*1.1);m.rotation.y=-a+PH;m.scale.setScalar(.42+Math.sin(petT*4+m.p)*.04)});return}petG.rotation.y=hg?1.05:0;petG.position.x=hg?1.7:-4.1;petG.position.y=(hg?3.6:1.4)+Math.sin(petT*2.6)*.3;petG.position.z=(hg?-1.2:1.6)+Math.sin(petT*1.3)*.4;petG.rotation.z=Math.sin(petT*2.6+1)*.08;if(petG.wn)petG.wn.forEach((w,i)=>w.rotation.z=(i?-1:1)*(Math.sin(petT*9)*.55+.1))};
 const petMag=()=>{const i=SHOP.m.find(q=>q[0]===sv.m);return i?PMAG[i[2]]||0:0};
-const wear=(v=sv)=>{petSet(v.m||'none');const f=PIL[v.p];face.geometry=f.g;spl.position.y=f[3];faceI.src=f.src;build(v);halo.visible=v.c==='hole';fire.visible=v.p==='king';crowns.visible=v.p==='win1';chute.visible=false;scarf.forEach(m=>m.visible=true);prop.visible=disc.visible=true};wear();
+const wear=(v=sv)=>{petSet(v.m||'none');setTimeout(leoSeat);const f=PIL[v.p];face.geometry=f.g;spl.position.y=f[3];faceI.src=f.src;build(v);halo.visible=v.c==='hole';fire.visible=v.p==='king';crowns.visible=v.p==='win1';chute.visible=false;scarf.forEach(m=>m.visible=true);prop.visible=disc.visible=true};wear();
 const pics={},shoot=t=>{const L=SHOP[t].filter(i=>!pics[t+i[0]]);if(t==='m'){pics.mnone='data:image/svg+xml,'+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 130 100"><g fill="#fff3df" opacity=".55"><ellipse cx="65" cy="62" rx="16" ry="13"/><circle cx="46" cy="42" r="7"/><circle cx="58" cy="34" r="7"/><circle cx="72" cy="34" r="7"/><circle cx="84" cy="42" r="7"/></g></svg>')}
   if(t==='p'||t==='k'||!L.length)return;const sc=new T.Scene(),c=new T.PerspectiveCamera(32,1.3,.1,50),l=new T.DirectionalLight(0xffffff,2.6);l.position.set(3,6,5);sc.add(l,new T.HemisphereLight(0xffffff,0x8877aa,1.5));if(t==='r'){c.position.set(0,.6,8.2);c.lookAt(0,0,0)}else{c.position.set(4.9,4.5,8.5);c.lookAt(0,.2,.2)}rn.setPixelRatio(1);rn.setSize(260,200,false);rn.setClearColor(0,0);
   for(const [k] of L){const h=new T.Group(),put=(k,n)=>{const q=cut(k)[n],m=new T.Mesh(q.g,mat2);m.position.set(...q.e);h.add(m);if(AIR[k].e){const e=cut(k,1)[n];if(e.g.attributes.position.count)m.add(new T.Mesh(e.g,eMat))}};
