@@ -5305,7 +5305,7 @@ let tk=0,la=.85,ly3=1.4;
 const place=(ns,fade)=>{if(!(mode==='demo'&&sgL))song(false);$('fin').hidden=true;LD=null;wl=warp=0;cht=!!ad.god||ad.sp!==1;if(ns)S=120+1500*Math.floor(R()*4);obs.forEach(drop);obs=[];lamps=[];junk.forEach(drop);junk=[];px=tx=0;py=2.35;ty=10;vx=0;speed=0;tk=0;camX=0;camY=6;lastP={s:S+100,x:0,y:10};path=[{...lastP}];next=S+215;S0=S;WB=Math.floor(S/60)*60;wn=0;W0=sv.w;chunks.forEach(c=>c.id=-1);wear();zp=bd=null;beam.visible=poo.visible=false;bT=7;stK=burn=stun=0;stO=false;stG=calmFor();deb.forEach(d=>scene.remove(d.m));deb.length=0;$('goo').classList.remove('on');dock.position.set(cx(S),0,-S);dock.rotation.y=-Math.atan((cx(S+70)-cx(S))/70);dock.visible=true;dock.s=S;
   if(fade){$('fade').style.transition='none';$('fade').style.opacity=1;requestAnimationFrame(()=>requestAnimationFrame(()=>{$('fade').style.transition='opacity .6s';$('fade').style.opacity=0}))}};
 const lobby=()=>{keep();save();paused=false;mode='demo';boost=safe=shake=splT=fall=0;hp=3;place(true,true);lobM();$('gear').hidden=false;
-  $('msg').classList.remove('on');$('panel').hidden=$('stats').hidden=$('hp').hidden=$('pause').hidden=true;$('start').hidden=false;sbT();lbRetry()};
+  $('msg').classList.remove('on');$('panel').hidden=$('stats').hidden=$('hp').hidden=$('pause').hidden=true;$('start').hidden=false;sbT();lbRetry().catch(()=>{})};
 $('lob').onclick=()=>mode==='win'?home():lobby();
 const cfgSave=()=>{try{localStorage.setItem('zoloCfg',JSON.stringify(cfg))}catch(e){}};
 const gSv=()=>{try{localStorage.setItem('zoloGq3',JSON.stringify([gq,pr,Date.now()]))}catch(e){}};let gNew=true;const cfgOn=()=>{gq=SOFT?0:1;pr=dpx();$('fps').hidden=!cfg.fps;if(cfg.g==='auto'&&gNew)try{const q=JSON.parse(localStorage.getItem('zoloGq3'));if(q&&Date.now()-q[2]<2592e5){gq=Math.min(gq,q[0]);pr=Math.min(pr,q[1])}}catch(e){}gNew=false;const s=cfg.g==='auto'?gq>0:!!cfg.sh;sun.castShadow=s;wSh.visible=s;if(comp){comp.dispose();comp=null}size();vols()};
@@ -5397,7 +5397,7 @@ const LBU='https://zololet-default-rtdb.europe-west1.firebasedatabase.app',LS=(k
 let lbName=LS('zoloName')||'Пилот '+lbId.slice(0,4).toUpperCase(),lbBusy=0;
 const lbPut=v=>fetch(LBU+'/zr/'+lbId+'.json',{method:'PUT',body:JSON.stringify({n:lbName,s:v,t:{'.sv':'timestamp'}})}).then(r=>{if(!r.ok)throw r.status;LS('zoloLbS',v);LS('zoloLbP','')});
 const lbSend=v=>{if(!(v>0))return;if(v<=(+LS('zoloLbS')||0)&&LS('zoloName')===LS('zoloLbN'))return;LS('zoloLbP',v);if(LBU)lbPut(v).then(()=>LS('zoloLbN',lbName)).catch(()=>{})};
-const lbRetry=()=>{const p=+LS('zoloLbP');if(p&&LBU)lbPut(p).catch(()=>{})};
+const lbRetry=()=>{const p=Math.max(+LS('zoloLbP')||0,bestI>(+LS('zoloLbS')||0)?bestI:0);if(p&&LBU)return lbPut(p);return Promise.resolve()};
 const lbDraw=()=>{$('lbn').value=lbName;$('lbm').innerHTML='';const a=document.createElement('span'),b=document.createElement('b');a.textContent='Твой рекорд ∞';b.textContent=bestI?fm(bestI):'ещё нет';$('lbm').append(a,b);
   const L=$('lbl'),T=$('lbt');if(!LBU){L.innerHTML='';T.textContent='Общая онлайн-таблица скоро заработает. Твой рекорд уже считается.';return}
   if(!navigator.onLine){T.textContent='Нет интернета. Таблица загрузится, когда он появится.';return}T.textContent='Загружаю…';const k=++lbBusy;
@@ -5405,7 +5405,7 @@ const lbDraw=()=>{$('lbn').value=lbName;$('lbm').innerHTML='';const a=document.c
     A.forEach((q,j)=>{const li=document.createElement('li');if(q.i===lbId)li.className='me';const x=document.createElement('i'),n=document.createElement('span'),v=document.createElement('b');x.textContent=j+1;n.textContent=q.n;v.textContent=fm(q.s);li.append(x,n,v);li.onclick=()=>ghFriend(q.i,q.n);L.append(li)});
     const me=A.findIndex(q=>q.i===lbId);T.textContent=!A.length?'Пока пусто. Стань первым!':me<0?(bestI?'Тебя пока нет в сотне лучших':'Сыграй в бесконечный режим, чтобы попасть в таблицу'):'Ты на '+(me+1)+' месте';const e=L.querySelector('.me');if(e)e.scrollIntoView({block:'nearest'})})
   .catch(()=>{if(k===lbBusy)T.textContent='Не удалось загрузить таблицу. Попробуй позже.'})};
-$('lbb').onclick=()=>{audio();lbRetry();lbDraw();$('lb').hidden=false};$('lbx').onclick=()=>$('lb').hidden=true;
+$('lbb').onclick=()=>{audio();lbRetry().catch(()=>{}).then(lbDraw);$('lb').hidden=false};$('lbx').onclick=()=>$('lb').hidden=true;
 $('lbf').onsubmit=e=>{e.preventDefault();const v=$('lbn').value.replace(/[<>"'`\\]/g,'').replace(/\s+/g,' ').trim().slice(0,16);if(v.length<2){$('lbt').textContent='Имя должно быть от 2 букв';return}lbName=v;LS('zoloName',v);$('lbn').blur();if(bestI&&LBU)lbPut(Math.max(bestI,+LS('zoloLbS')||0)).then(()=>{LS('zoloLbN',v);lbDraw()}).catch(()=>{$('lbt').textContent='Имя сохранено, в таблице обновится позже'});else $('lbt').textContent='Имя сохранено'};
 // ---- аккаунты: ключ = SHA-256 от логина и пароля, сам пароль никуда не уходит
 var ACC=null,accT=0;
@@ -5428,7 +5428,7 @@ const accApply=d=>{let q;try{q=JSON.parse(d)}catch(e){return}const c=q.sv||{},fr
  const done=(l,k,m)=>{ACC={l,k};LS('zoloAcc',JSON.stringify(ACC));$('acp').value='';accUI(m);[523,784,1047].forEach((f,i)=>setTimeout(()=>tone(f,.35,.16),i*110))};
  $('acf').onsubmit=e=>{e.preventDefault();audio();const v=val();if(!v)return;accUI('Вхожу…');const k=accKey(...v);fetch(LBU+'/zu/'+k+'.json').then(r=>{if(!r.ok)throw r.status;return r.json()}).then(q=>{if(!q||!q.d){accUI('Неверный логин или пароль.');return}accApply(q.d);done(v[0],k,'Готово! Прогресс загружен.');accPut().catch(()=>{})}).catch(()=>accUI('Не удалось войти. Проверь интернет.'))};
  $('acr').onclick=()=>{audio();const v=val();if(!v)return;accUI('Создаю…');const k=accKey(...v);fetch(LBU+'/zn/'+accN(v[0])+'.json',{method:'PUT',body:'true'}).then(r=>{if(r.status===401||r.status===403){accUI('Этот логин уже занят.');return}if(!r.ok)throw r.status;ACC={l:v[0],k};return accPut().then(()=>done(v[0],k,'Аккаунт создан! Теперь войди с этим логином на другом телефоне.'))}).catch(()=>{ACC=null;accUI('Не удалось создать аккаунт. Проверь интернет.')})};
- $('acs').onclick=()=>{audio();accUI('Сохраняю…');accPut().then(()=>accUI('Сохранено!')).catch(()=>accUI('Не удалось сохранить. Проверь интернет.'))};
+ $('acs').onclick=()=>{audio();accUI('Сохраняю…');Promise.all([accPut(),lbRetry()]).then(()=>accUI('Сохранено! Рекорд ∞ в таблице: '+fm(bestI))).catch(()=>accUI('Не удалось сохранить. Проверь интернет.'))};
  $('acx').onclick=()=>{accPut().catch(()=>{});ACC=null;LS('zoloAcc','');accUI('Ты вышел. Прогресс остался на этом телефоне.')};
  addEventListener('pagehide',()=>{if(ACC)accPut().catch(()=>{})})}
 const clock=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
